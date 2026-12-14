@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proto League</title>
+<meta name="description" content="Proto League is a lightweight Windows companion app for League of Legends: builds, champ select help, match history and ranked ladders.">
+<link rel="icon" href="images/logo.png">
+<style>
+  :root {
+    --bg: #101113;
+    --panel: #18191c;
+    --panel-2: #1f2125;
+    --line: #2a2d32;
+    --text: #e6e7ea;
+    --muted: #9aa0a8;
+    --accent: #2fa6d6;
+    --accent-dim: #0f3e52;
+    --gold: #e9c46a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  header.top {
+    position: sticky; top: 0; z-index: 2;
+    background: rgba(16, 17, 19, 0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  header.top .wrap { display: flex; align-items: center; gap: 12px; height: 56px; }
+  header.top img { width: 26px; height: 26px; }
+  header.top strong { font-size: 17px; letter-spacing: 0.2px; }
+  header.top nav { margin-left: auto; display: flex; gap: 18px; font-size: 14px; }
+  header.top nav a { color: var(--muted); text-decoration: none; }
+  header.top nav a:hover { color: var(--text); }
+  .hero { padding: 64px 20px 36px; text-align: center; }
+  .hero img.logo { width: 72px; height: 72px; }
+  .hero h1 { font-size: clamp(32px, 5vw, 46px); margin: 14px 0 8px; }
+  .hero p.lead { color: var(--muted); font-size: 18px; max-width: 680px; margin: 0 auto; }
+  .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 22px; }
+  .pill { background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13px; color: var(--muted); }
+  .shot { margin: 28px auto 0; border-radius: 12px; border: 1px solid var(--line); overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,0.45); }
+  .shot img { display: block; width: 100%; height: auto; }
+  section { padding: 44px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 26px; margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 22px; }
+  .feature { display: grid; grid-template-columns: 1fr 1.6fr; gap: 28px; align-items: center; margin: 34px 0; }
+  .feature:nth-of-type(even) { grid-template-columns: 1.6fr 1fr; }
+  .feature:nth-of-type(even) .text { order: 2; }
+  .feature h3 { margin: 0 0 8px; font-size: 20px; }
+  .feature ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
+  .feature .shot { margin: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .card h4 { margin: 0 0 6px; font-size: 16px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+  td code { background: var(--panel-2); padding: 1px 6px; border-radius: 4px; font-size: 13px; }
+  .table-wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 13px; }
+  footer p { margin: 6px 0; }
+  @media (max-width: 760px) {
+    header.top nav { display: none; }
+    .feature, .feature:nth-of-type(even) { grid-template-columns: 1fr; }
+    .feature:nth-of-type(even) .text { order: 0; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <img src="images/logo.png" alt="">
+    <strong>Proto League</strong>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#riot-data">Riot data</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <img class="logo" src="images/logo.png" alt="Proto League logo">
+    <h1>Proto League</h1>
+    <p class="lead">A lightweight Windows companion app for League of Legends: the right build for your champion and role, help in champ select, your match history and the ranked ladders, in one small native window.</p>
+    <div class="pills">
+      <span class="pill">Native Windows app</span>
+      <span class="pill">No account or sign-up</span>
+      <span class="pill">Summoner's Rift, ARAM, Arena &amp; ARAM Mayhem</span>
+      <span class="pill">No overlays or in-game automation</span>
+    </div>
+    <div class="shot"><img src="images/build.webp" alt="A champion build page: runes, items in buying order, skills and matchups" width="1600" height="1000"></div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Features</h2>
+      <p class="sub">Everything happens in Proto League's own window; nothing is drawn over the game.</p>
+
+      <div class="feature">
+        <div class="text">
+          <h3>Builds for every champion and role</h3>
+          <p>Tier lists and full builds by role and rank: runes, summoner spells, skill order and items in the order they're usually bought, plus common playstyles and matchups.</p>
+          <ul>
+            <li>Filter builds by an item, a keystone or an enemy champion</li>
+            <li>Import the rune page and item set into the client with one click</li>
+          </ul>
+        </div>
+        <div class="shot"><img src="images/build.webp" alt="Champion build page" loading="lazy" width="1600" height="1000"></div>
+      </div>
+
+      <div class="feature">
+        <div class="text">
+          <h3>Champ select help</h3>
+          <p>Both teams at a glance with each pick's win rate and damage type, and pick and ban suggestions scored from the tier list, lane matchups and your team's synergy, with every score explained.</p>
+          <ul>
+            <li>Your champion's build follows your role and hover</li>
+            <li>Suggestions for any role on your team</li>
+          </ul>
+        </div>
+        <div class="shot"><img src="images/picks.webp" alt="Champ select with pick suggestions" loading="lazy" width="1600" height="1000"></div>
+      </div>
+
+      <div class="feature">
+        <div class="text">
+          <h3>Matchup tips</h3>
+          <p>For the enemy you pick: how the matchup tends to go, who is stronger early or late, what damage they deal, their key cooldowns, the items that do well against them and community advice from the League of Legends Wiki.</p>
+        </div>
+        <div class="shot"><img src="images/champselect.webp" alt="Matchup tips panel in champ select" loading="lazy" width="1600" height="1000"></div>
+      </div>
+
+      <div class="feature">
+        <div class="text">
+          <h3>Match history and post-game summary</h3>
+          <p>Look up any player's profile: ranks, recent games and champion pool. Open a game for everyone's KDA, damage, vision, CS, items and runes. When your game ends, its summary opens on its own.</p>
+        </div>
+        <div class="shot"><img src="images/postgame.webp" alt="Post-game summary with both teams' stats" loading="lazy" width="1600" height="740"></div>
+      </div>
+
+      <div class="feature">
+        <div class="text">
+          <h3>Ranked ladders</h3>
+          <p>The Challenger, Grandmaster and Master ladders of every region for Solo/Duo and Flex, and a player's ladder position on their profile.</p>
+        </div>
+        <div class="shot"><img src="images/leaderboard.webp" alt="EUW Solo/Duo ladder" loading="lazy" width="1600" height="700"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="riot-data">
+    <div class="wrap">
+      <h2>How Proto League uses Riot data</h2>
+      <p class="sub">Riot API requests are made by Proto League's server, which holds the API key, caches answers so the same data isn't requested twice, and keeps every user within Riot's rate limits. The key is never shipped in the app.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Riot API</th><th>Used for</th></tr></thead>
+          <tbody>
+            <tr><td><code>account-v1</code></td><td>Finding a player by Riot ID; showing names on the ladders</td></tr>
+            <tr><td><code>summoner-v4</code></td><td>Profile level and icon</td></tr>
+            <tr><td><code>league-v4</code></td><td>Ranks on profiles and in match details; the ranked ladders</td></tr>
+            <tr><td><code>match-v5</code></td><td>Match history and match details beyond what the client keeps</td></tr>
+            <tr><td><code>champion-mastery-v4</code></td><td>Top champions on a profile</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid" style="margin-top:14px">
+        <div class="card"><h4>League client</h4><p>While the client runs, Proto League reads champ select and your own data through the client's local interface, and imports rune pages and item sets when you ask it to.</p></div>
+        <div class="card"><h4>Live Client Data</h4><p>During a game, the game's own local Live Client Data API supplies the players and champions for the in-game view. Nothing is sent to the game.</p></div>
+        <div class="card"><h4>Static data</h4><p>Champion, item, rune and spell names and images come from Riot's Data Dragon.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap">
+      <h2>Privacy</h2>
+      <div class="grid">
+        <div class="card"><h4>No accounts</h4><p>There's nothing to sign up for, and Proto League never asks for your Riot login or password.</p></div>
+        <div class="card"><h4>Local settings</h4><p>Your settings, search history and favourites stay on your PC.</p></div>
+        <div class="card"><h4>No tracking</h4><p>No analytics, advertising or tracking of any kind. Data is only fetched to show you what you asked for.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="sub">Questions, feedback or reports: <a href="https://github.com/pythonzeugaming-stack">github.com/pythonzeugaming-stack</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Proto League isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
+    <p>© 2026 Proto League</p>
+  </div>
+</footer>
+</body>
+</html>

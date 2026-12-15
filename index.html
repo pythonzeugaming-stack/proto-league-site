@@ -46,6 +46,20 @@
   .hero p.lead { color: var(--muted); font-size: 18px; max-width: 680px; margin: 0 auto; }
   .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 22px; }
   .pill { background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13px; color: var(--muted); }
+  .download { margin-top: 26px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .btn-download {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--accent); color: #06141b; font-weight: 650; font-size: 17px;
+    padding: 12px 26px; border-radius: 10px; text-decoration: none;
+    box-shadow: 0 8px 24px rgba(47, 166, 214, 0.28);
+    transition: background 0.15s, transform 0.15s;
+  }
+  .btn-download:hover { background: #4bbbe6; transform: translateY(-1px); }
+  .btn-download:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+  .btn-download svg { width: 20px; height: 20px; }
+  .download { scroll-margin-top: 80px; }
+  .download small { color: var(--muted); font-size: 13px; }
+  header.top a.get { color: var(--accent); font-weight: 600; }
   .shot { margin: 28px auto 0; border-radius: 12px; border: 1px solid var(--line); overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,0.45); }
   .shot img { display: block; width: 100%; height: auto; }
   section { padding: 44px 0; border-top: 1px solid var(--line); }
@@ -81,6 +95,7 @@
     <img src="images/logo.png" alt="">
     <strong>Proto League</strong>
     <nav>
+      <a class="get" href="#download">Download</a>
       <a href="#features">Features</a>
       <a href="#free">Free</a>
       <a href="#riot-data">Riot data</a>
@@ -100,6 +115,13 @@
       <span class="pill">No account or sign-up</span>
       <span class="pill">Summoner's Rift, ARAM, Arena &amp; ARAM Mayhem</span>
       <span class="pill">No overlays or in-game automation</span>
+    </div>
+    <div class="download" id="download">
+      <a class="btn-download" href="https://proto-league.pythonzeugaming.workers.dev/download" download="Proto League.exe">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Download for Windows
+      </a>
+      <small id="version">Always the latest version &middot; updates itself</small>
     </div>
     <div class="shot"><img src="images/build.webp" alt="A champion build page: runes, items in buying order, skills and matchups" width="1600" height="1000"></div>
   </div>
@@ -219,5 +241,14 @@
     <p>© 2026 Proto League</p>
   </div>
 </footer>
+<script>
+  // Shows which version the button gives (it always serves the newest).
+  fetch("https://proto-league.pythonzeugaming.workers.dev/release")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((r) => {
+      if (r && r.version) document.getElementById("version").textContent = "Version " + r.version + " \u00b7 updates itself";
+    })
+    .catch(() => {});
+</script>
 </body>
 </html>

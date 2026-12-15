@@ -59,10 +59,45 @@
   .btn-download svg { width: 20px; height: 20px; }
   .download { scroll-margin-top: 80px; }
   .download small { color: var(--muted); font-size: 13px; }
+  dialog.tip {
+    max-width: 520px; width: calc(100% - 32px); padding: 0;
+    background: var(--panel); color: var(--text);
+    border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: 0 24px 70px rgba(0,0,0,0.6);
+  }
+  dialog.tip::backdrop { background: rgba(0,0,0,0.6); backdrop-filter: blur(2px); }
+  dialog.tip .body { padding: 22px 24px 8px; }
+  dialog.tip h3 { margin: 0 0 4px; font-size: 20px; }
+  dialog.tip p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+  dialog.tip ol { margin: 0 0 14px; padding-left: 22px; }
+  dialog.tip li { margin: 0 0 10px; }
+  dialog.tip .shot-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  dialog.tip kbd {
+    display: inline-block; background: var(--panel-2); border: 1px solid var(--line);
+    border-radius: 6px; padding: 1px 8px; font: 600 13px/1.6 system-ui, sans-serif; color: var(--text);
+  }
+  dialog.tip .note { font-size: 13px; }
+  dialog.tip .foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 24px 18px; border-top: 1px solid var(--line); }
+  dialog.tip .foot a { font-size: 14px; }
+  dialog.tip button {
+    background: var(--accent); color: #06141b; border: 0; border-radius: 8px;
+    padding: 8px 20px; font: 650 15px system-ui, sans-serif; cursor: pointer;
+  }
+  dialog.tip button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .changes { display: grid; gap: 12px; }
+  .version { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
+  .version header { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+  .version h3 { margin: 0; font-size: 17px; }
+  .version time { color: var(--muted); font-size: 13px; }
+  .version .latest { background: var(--accent-dim); color: var(--accent); border-radius: 999px; padding: 1px 9px; font-size: 12px; font-weight: 600; }
+  .version ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: 15px; }
+  .version li { margin: 3px 0; }
+  .more { margin-top: 14px; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 7px 16px; font: 500 14px system-ui, sans-serif; cursor: pointer; }
+  .more:hover { border-color: var(--muted); }
   header.top a.get { color: var(--accent); font-weight: 600; }
   .shot { margin: 28px auto 0; border-radius: 12px; border: 1px solid var(--line); overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,0.45); }
   .shot img { display: block; width: 100%; height: auto; }
-  section { padding: 44px 0; border-top: 1px solid var(--line); }
+  section { padding: 44px 0; border-top: 1px solid var(--line); scroll-margin-top: 56px; }
   h2 { font-size: 26px; margin: 0 0 6px; }
   .sub { color: var(--muted); margin: 0 0 22px; }
   .feature { display: grid; grid-template-columns: 1fr 1.6fr; gap: 28px; align-items: center; margin: 34px 0; }
@@ -98,6 +133,7 @@
       <a class="get" href="#download">Download</a>
       <a href="#features">Features</a>
       <a href="#free">Free</a>
+      <a href="#changelog">Changelog</a>
       <a href="#riot-data">Riot data</a>
       <a href="#privacy">Privacy</a>
       <a href="#contact">Contact</a>
@@ -229,6 +265,15 @@
     </div>
   </section>
 
+  <section id="changelog">
+    <div class="wrap">
+      <h2>Changelog</h2>
+      <p class="sub">What changed in each version. Proto League updates itself, and shows what's new after each update.</p>
+      <div class="changes" id="changes"><p class="sub">Loading&hellip;</p></div>
+      <button class="more" id="more" hidden>Show all versions</button>
+    </div>
+  </section>
+
   <section id="contact">
     <div class="wrap">
       <h2>Contact</h2>
@@ -243,6 +288,23 @@
     <p>© 2026 Proto League</p>
   </div>
 </footer>
+<dialog class="tip" id="tip" aria-labelledby="tip-title">
+  <div class="body">
+    <h3 id="tip-title">Your download has started</h3>
+    <p>Proto League is a single file with no installer. To start it:</p>
+    <ol>
+      <li>Open <strong>Proto League.exe</strong> from your downloads.
+        <div class="note">If your browser asks whether to keep it, choose <kbd>Keep</kbd>.</div></li>
+      <li>If Windows shows <strong>&ldquo;Windows protected your PC&rdquo;</strong>, click <kbd>More info</kbd>, then <kbd>Run anyway</kbd>.</li>
+    </ol>
+    <p class="note">Windows shows this for new apps that aren't signed with a paid publisher certificate yet. You only need to do it once: after that Proto League keeps itself up to date.</p>
+  </div>
+  <div class="foot">
+    <a href="https://proto-league.pythonzeugaming.workers.dev/download">Download didn't start? Try again</a>
+    <button type="button" id="tip-close" autofocus>Got it</button>
+  </div>
+</dialog>
+
 <script>
   // Shows which version the button gives (it always serves the newest).
   fetch("https://proto-league.pythonzeugaming.workers.dev/release")
@@ -251,6 +313,41 @@
       if (r && r.version) document.getElementById("version").textContent = "Version " + r.version + " \u00b7 updates itself";
     })
     .catch(() => {});
+  // After the download starts, how to open it past Windows' warning.
+  const tip = document.getElementById("tip");
+  document.querySelector(".btn-download").addEventListener("click", () => {
+    if (tip.showModal) setTimeout(() => tip.showModal(), 150);
+  });
+  document.getElementById("tip-close").addEventListener("click", () => tip.close());
+  tip.addEventListener("click", (e) => { if (e.target === tip) tip.close(); });
+
+  // The changelog, from the server (always the latest release's).
+  const SHOWN = 5;
+  const box = document.getElementById("changes");
+  const more = document.getElementById("more");
+  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+  function render(list, all) {
+    box.replaceChildren(...list.slice(0, all ? list.length : SHOWN).map((v, i) => {
+      const card = el("article", "", "version");
+      const head = el("header");
+      head.append(el("h3", "Version " + v.version));
+      if (v.date) { const t = el("time", v.date); t.dateTime = v.date; head.append(t); }
+      if (i === 0) head.append(el("span", "Latest", "latest"));
+      const ul = el("ul");
+      for (const c of v.changes) ul.append(el("li", c));
+      card.append(head, ul);
+      return card;
+    }));
+    more.hidden = all || list.length <= SHOWN;
+  }
+  fetch("https://proto-league.pythonzeugaming.workers.dev/changelog")
+    .then((r) => (r.ok ? r.json() : Promise.reject()))
+    .then((list) => {
+      if (!Array.isArray(list) || list.length === 0) throw 0;
+      render(list, false);
+      more.addEventListener("click", () => render(list, true));
+    })
+    .catch(() => { box.replaceChildren(el("p", "The changelog couldn't be loaded right now.", "sub")); });
 </script>
 </body>
 </html>
